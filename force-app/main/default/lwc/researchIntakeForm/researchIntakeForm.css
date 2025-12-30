@@ -1,0 +1,67 @@
+/**
+ * Styles for Caltrans Research Proposal Intake Form
+ * Ensures responsive design for mobile and desktop
+ */
+
+/* Card body padding */
+.slds-card__body {
+    padding: 1rem;
+}
+
+/* Responsive grid adjustments */
+@media (max-width: 768px) {
+    .slds-col {
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
+    }
+}
+
+/* Form field spacing */
+.slds-col {
+    margin-bottom: 1rem;
+}
+
+/* File upload section styling */
+lightning-file-upload {
+    display: block;
+}
+
+/* Footer button alignment */
+.slds-clearfix {
+    padding: 1rem;
+}
+
+/* Loading spinner overlay */
+lightning-spinner {
+    position: relative;
+    z-index: 1000;
+}
+
+/* Success message styling */
+.success-message {
+    background-color: #04844b;
+    color: white;
+    padding: 1rem;
+    border-radius: 0.25rem;
+    margin-bottom: 1rem;
+}
+
+/* Error message styling */
+.error-message {
+    background-color: #c23934;
+    color: white;
+    padding: 1rem;
+    border-radius: 0.25rem;
+    margin-bottom: 1rem;
+}
+
+/* Ensure proper spacing on mobile */
+@media (max-width: 480px) {
+    .slds-card__body {
+        padding: 0.5rem;
+    }
+    
+    .slds-col {
+        margin-bottom: 0.75rem;
+    }
+}

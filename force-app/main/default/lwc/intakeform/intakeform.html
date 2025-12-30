@@ -1,0 +1,13 @@
+<template>
+    <lightning-card title="Intake Form" icon-name="standard:account">
+        <div class="slds-m-around_medium">
+            <lightning-input type="text" label="First Name" value={firstName} onchange={handleFirstNameChange}></lightning-input>
+            <lightning-input type="text" label="Last Name" value={lastName} onchange={handleLastNameChange}></lightning-input>
+            <lightning-input type="email" label="Email" value={email} onchange={handleEmailChange}></lightning-input>
+            <lightning-input type="tel" label="Phone" value={phone} onchange={handlePhoneChange}></lightning-input>
+            <lightning-button label="Submit" onclick={handleSubmit}></lightning-button>
+        </div>
+    </lightning-card>
+    
+
+</template>

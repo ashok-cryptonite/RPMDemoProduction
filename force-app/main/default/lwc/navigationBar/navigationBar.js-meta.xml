@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>65.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Navigation Bar</masterLabel>
+    <description>Navigation bar component for Experience Cloud with menu items: News, Work with Caltrans, Programs, and Caltrans near me</description>
+    <targets>
+        <!-- Legacy Experience Cloud targets (still supported) -->
+        <target>lightningCommunity__Page</target>
+        <target>lightningCommunity__Default</target>
+    </targets>
+</LightningComponentBundle>

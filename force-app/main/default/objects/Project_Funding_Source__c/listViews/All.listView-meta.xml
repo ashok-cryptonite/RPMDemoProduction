@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All</fullName>
+    <columns>NAME</columns>
+    <columns>Funding_Source__c</columns>
+    <columns>Funding_Status__c</columns>
+    <columns>Allocated_Budget__c</columns>
+    <columns>Fiscal_Year__c</columns>
+    <columns>Approved_Amount__c</columns>
+    <columns>Balance_Amount_to_Approve__c</columns>
+    <filterScope>Everything</filterScope>
+    <label>All</label>
+</ListView>

@@ -1,0 +1,190 @@
+<template>
+    <!-- Caltrans Research Proposal Intake Form -->
+    <lightning-card title="Caltrans Research Proposal Intake Form" icon-name="standard:case">
+        <div class="slds-card__body slds-card__body_inner">
+            
+            <!-- Loading Spinner -->
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Submitting..." size="medium"></lightning-spinner>
+            </template>
+
+            <!-- Form Content -->
+            <template if:false={isLoading}>
+                <div class="slds-grid slds-wrap slds-gutters">
+                    
+                    <!-- Title Field (Required) -->
+                    <div class="slds-col slds-size_1-of-1">
+                        <lightning-input
+                            label="Proposal Title"
+                            name="title"
+                            value={formData.title}
+                            onchange={handleInputChange}
+                            required
+                            max-length="255"
+                            placeholder="Enter a descriptive title for your research proposal">
+                        </lightning-input>
+                    </div>
+
+                    <!-- Description Field (Required) -->
+                    <div class="slds-col slds-size_1-of-1">
+                        <lightning-textarea
+                            label="Proposal Description"
+                            name="description"
+                            value={formData.description}
+                            onchange={handleInputChange}
+                            required
+                            max-length="32000"
+                            placeholder="Provide a detailed description of your research proposal"
+                            rows="6">
+                        </lightning-textarea>
+                    </div>
+
+                    <!-- Submitter Name (Required) -->
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                        <lightning-input
+                            label="Submitter Name"
+                            name="submitterName"
+                            value={formData.submitterName}
+                            onchange={handleInputChange}
+                            required
+                            max-length="255"
+                            placeholder="Your full name">
+                        </lightning-input>
+                    </div>
+
+                    <!-- Email (Required) -->
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                        <lightning-input
+                            label="Email Address"
+                            name="email"
+                            type="email"
+                            value={formData.email}
+                            onchange={handleInputChange}
+                            required
+                            max-length="255"
+                            placeholder="your.email@example.com">
+                        </lightning-input>
+                    </div>
+
+                    <!-- Organization (Required) -->
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                        <lightning-input
+                            label="Organization"
+                            name="organization"
+                            value={formData.organization}
+                            onchange={handleInputChange}
+                            required
+                            max-length="255"
+                            placeholder="Your organization or institution">
+                        </lightning-input>
+                    </div>
+
+                    <!-- Task Category (Required Picklist) -->
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                        <lightning-combobox
+                            label="Task Category"
+                            name="taskCategory"
+                            value={formData.taskCategory}
+                            placeholder="Select a category"
+                            options={taskCategoryOptions}
+                            onchange={handleInputChange}
+                            required>
+                        </lightning-combobox>
+                    </div>
+
+                    <!-- Proposed Budget (Currency) -->
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                        <lightning-input
+                            label="Proposed Budget ($)"
+                            name="proposedBudget"
+                            type="number"
+                            value={formData.proposedBudget}
+                            onchange={handleInputChange}
+                            min="0"
+                            step="0.01"
+                            placeholder="Enter budget amount">
+                        </lightning-input>
+                    </div>
+
+                    <!-- Start Date -->
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                        <lightning-input
+                            label="Proposed Start Date"
+                            name="startDate"
+                            type="date"
+                            value={formData.startDate}
+                            onchange={handleInputChange}>
+                        </lightning-input>
+                    </div>
+
+                    <!-- End Date -->
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                        <lightning-input
+                            label="Proposed End Date"
+                            name="endDate"
+                            type="date"
+                            value={formData.endDate}
+                            onchange={handleInputChange}>
+                        </lightning-input>
+                    </div>
+
+                    <!-- Funding Sources (Dual Listbox) -->
+                    <div class="slds-col slds-size_1-of-1">
+                        <lightning-dual-listbox
+                            label="Funding Sources"
+                            name="fundingSources"
+                            source-label="Available Sources"
+                            selected-label="Selected Sources"
+                            options={fundingSourceOptions}
+                            value={formData.fundingSources}
+                            onchange={handleInputChange}
+                            min="0"
+                            max="5">
+                        </lightning-dual-listbox>
+                    </div>
+
+                    <!-- Strategic Alignment (Required Picklist) -->
+                    <div class="slds-col slds-size_1-of-1">
+                        <lightning-combobox
+                            label="Strategic Alignment"
+                            name="strategicAlignment"
+                            value={formData.strategicAlignment}
+                            placeholder="Select strategic alignment"
+                            options={strategicAlignmentOptions}
+                            onchange={handleInputChange}
+                            required>
+                        </lightning-combobox>
+                    </div>
+
+                    <!-- File Upload -->
+                    <div class="slds-col slds-size_1-of-1">
+                        <lightning-file-upload
+                            label="Upload Supporting Documents"
+                            name="fileUpload"
+                            accept=".pdf,.doc,.docx,.txt"
+                            multiple
+                            onuploadfinished={handleUploadFinished}
+                            disabled={isLoading}>
+                        </lightning-file-upload>
+                        <div class="slds-text-body_small slds-m-top_x-small">
+                            Accepted formats: PDF, DOC, DOCX, TXT (Max 10MB per file)
+                        </div>
+                    </div>
+
+                </div>
+            </template>
+        </div>
+
+        <!-- Footer with Submit Button -->
+        <div slot="footer" class="slds-clearfix">
+            <lightning-button
+                variant="brand"
+                label="Submit Proposal"
+                title="Submit your research proposal"
+                onclick={handleSubmit}
+                disabled={isLoading}
+                class="slds-float_right">
+            </lightning-button>
+        </div>
+    </lightning-card>
+</template>

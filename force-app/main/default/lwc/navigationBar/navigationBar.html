@@ -1,0 +1,37 @@
+<template>
+    <div class="navigation-container">
+        <nav class="navigation-bar">
+            <ul class="nav-menu">
+                <template for:each={menuItems} for:item="item">
+                    <li key={item.label} class="nav-item">
+                        <a
+                            href="javascript:void(0);"
+                            data-action={item.action}
+                            onclick={handleNavigation}
+                            class="nav-link"
+                        >
+                            <lightning-icon
+                                icon-name={item.icon}
+                                size="x-small"
+                                class="nav-icon"
+                            ></lightning-icon>
+                            <span class="nav-label">{item.label}</span>
+                        </a>
+                    </li>
+                </template>
+            </ul>
+        </nav>
+        
+        <!-- Error handling -->
+        <template if:true={error}>
+            <div class="error-message">
+                <lightning-icon
+                    icon-name="utility:error"
+                    size="small"
+                    variant="error"
+                ></lightning-icon>
+                <span>Error loading navigation menu</span>
+            </div>
+        </template>
+    </div>
+</template>
